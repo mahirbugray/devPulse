@@ -1,0 +1,367 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Scrollbar ── */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #1e1e4a #07071a;
+}
+*::-webkit-scrollbar { width: 5px; }
+*::-webkit-scrollbar-track { background: #07071a; }
+*::-webkit-scrollbar-thumb { background: #1e1e4a; border-radius: 3px; }
+*::-webkit-scrollbar-thumb:hover { background: #60a5fa40; }
+
+/* ── Base ── */
+body {
+  background-color: #07071a;
+  color: #e2e8f8;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(96,165,250,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 30% at 90% 40%, rgba(167,139,250,0.08) 0%, transparent 60%);
+}
+
+/* ── Gradient text ── */
+.gradient-text {
+  background: linear-gradient(135deg, #fff 0%, #93c5fd 40%, #a78bfa 70%, #34d399 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-sm {
+  background: linear-gradient(90deg, #60a5fa, #a78bfa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Hero background ── */
+.hero-grid {
+  background-image:
+    radial-gradient(circle, rgba(96,165,250,0.08) 1px, transparent 1px),
+    radial-gradient(ellipse 100% 60% at 50% 0%, rgba(96,165,250,0.12) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 40% at 80% 60%, rgba(167,139,250,0.1) 0%, transparent 70%);
+  background-size: 32px 32px, 100% 100%, 100% 100%;
+}
+
+/* ── Glass card ── */
+.glass {
+  background: rgba(15, 15, 45, 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(96, 165, 250, 0.08);
+}
+
+.glass-strong {
+  background: rgba(19, 19, 58, 0.85);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(96, 165, 250, 0.12);
+}
+
+/* ── Neon glow effects ── */
+.neon-blue  { box-shadow: 0 0 20px rgba(96,165,250,0.3), 0 0 40px rgba(96,165,250,0.1); }
+.neon-purple{ box-shadow: 0 0 20px rgba(167,139,250,0.3), 0 0 40px rgba(167,139,250,0.1); }
+.neon-green { box-shadow: 0 0 20px rgba(74,222,128,0.3); }
+.neon-cyan  { box-shadow: 0 0 20px rgba(34,211,238,0.3); }
+
+/* ── Search glow ── */
+.search-glow:focus-within {
+  box-shadow: 0 0 0 2px rgba(96,165,250,0.3), 0 0 30px rgba(96,165,250,0.12);
+  border-color: rgba(96,165,250,0.4) !important;
+}
+
+/* ── Stat card accents ── */
+.stat-card-score  { border-left: 2px solid #fbbf24; box-shadow: 0 0 0 1px rgba(251,191,36,0.06) inset; }
+.stat-card-dna    { border-left: 2px solid #60a5fa; box-shadow: 0 0 0 1px rgba(96,165,250,0.06) inset; }
+.stat-card-impact { border-left: 2px solid #fb923c; box-shadow: 0 0 0 1px rgba(251,146,60,0.06) inset; }
+.stat-card-active { border-left: 2px solid #4ade80; box-shadow: 0 0 0 1px rgba(74,222,128,0.06) inset; }
+
+/* ── Card hover ── */
+.card-hover {
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+.card-hover:hover {
+  border-color: rgba(96,165,250,0.35) !important;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.5), 0 0 0 1px rgba(96,165,250,0.15);
+}
+
+/* ── Explore card ── */
+.explore-card {
+  background: rgba(19, 19, 58, 0.7);
+  backdrop-filter: blur(12px);
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+.explore-card:hover {
+  border-color: rgba(167,139,250,0.3) !important;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4), 0 0 20px rgba(167,139,250,0.08);
+  transform: translateY(-2px);
+}
+
+/* ── Skeleton ── */
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, #0f0f2d 25%, #13133a 50%, #0f0f2d 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.8s infinite;
+}
+
+/* ── Fade animations ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+.fade-in { animation: fadeUp 0.4s cubic-bezier(0.16,1,0.3,1) forwards; }
+
+/* ── Stagger ── */
+.stagger > * { animation: fadeUp 0.4s cubic-bezier(0.16,1,0.3,1) forwards; opacity: 0; }
+.stagger > *:nth-child(1) { animation-delay: 0.05s; }
+.stagger > *:nth-child(2) { animation-delay: 0.12s; }
+.stagger > *:nth-child(3) { animation-delay: 0.19s; }
+.stagger > *:nth-child(4) { animation-delay: 0.26s; }
+
+/* ── Pulse dot ── */
+@keyframes pulse-dot {
+  0%,100% { opacity:1; transform: scale(1); }
+  50%     { opacity:0.4; transform: scale(0.85); }
+}
+.pulse-dot { animation: pulse-dot 2s ease-in-out infinite; }
+
+/* ── Avatar ring ── */
+.avatar-ring {
+  box-shadow: 0 0 0 2px #07071a, 0 0 0 4px rgba(96,165,250,0.25), 0 0 20px rgba(96,165,250,0.15);
+}
+.avatar-ring:hover {
+  box-shadow: 0 0 0 2px #07071a, 0 0 0 4px rgba(96,165,250,0.5), 0 0 30px rgba(96,165,250,0.25);
+  transition: box-shadow 0.3s;
+}
+
+/* ── Glow orbs (decorative) ── */
+.orb {
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.15;
+  pointer-events: none;
+  position: absolute;
+}
+
+/* ── Progress bar glow ── */
+.progress-glow {
+  position: relative;
+}
+.progress-glow::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: -2px;
+  width: 8px;
+  height: calc(100% + 4px);
+  border-radius: 50%;
+  background: inherit;
+  box-shadow: 0 0 10px currentColor, 0 0 20px currentColor;
+  filter: blur(2px);
+}
+
+/* ── Tab active indicator ── */
+.tab-active {
+  position: relative;
+  color: #60a5fa !important;
+}
+.tab-active::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #60a5fa, #a78bfa);
+  border-radius: 2px 2px 0 0;
+  box-shadow: 0 0 10px rgba(96,165,250,0.5);
+}
+
+/* ── Badge glow ── */
+.badge-earned {
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.badge-earned:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+}
+
+/* ── Heatmap cell ── */
+.heat-cell {
+  transition: transform 0.1s;
+}
+.heat-cell:hover {
+  transform: scale(1.4);
+  z-index: 10;
+  position: relative;
+}
+
+/* ── Floating glow animation ── */
+@keyframes floatGlow {
+  0%,100% { transform: translateY(0); opacity:0.12; }
+  50% { transform: translateY(-15px); opacity:0.2; }
+}
+.float-glow { animation: floatGlow 8s ease-in-out infinite; }
+
+/* ── Button base ── */
+.btn-primary {
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  border: none;
+  box-shadow: 0 4px 16px rgba(96,165,250,0.3);
+  transition: box-shadow 0.2s, transform 0.2s, opacity 0.2s;
+}
+.btn-primary:hover {
+  box-shadow: 0 6px 24px rgba(96,165,250,0.45);
+  transform: translateY(-1px);
+}
+.btn-primary:active {
+  transform: translateY(0);
+  opacity: 0.9;
+}
+
+/* ── Scroll reveal ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.6s cubic-bezier(0.16,1,0.3,1), transform 0.6s cubic-bezier(0.16,1,0.3,1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-28px);
+  transition: opacity 0.6s cubic-bezier(0.16,1,0.3,1), transform 0.6s cubic-bezier(0.16,1,0.3,1);
+}
+.reveal-left.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+.reveal-right {
+  opacity: 0;
+  transform: translateX(28px);
+  transition: opacity 0.6s cubic-bezier(0.16,1,0.3,1), transform 0.6s cubic-bezier(0.16,1,0.3,1);
+}
+.reveal-right.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ── Card 3D tilt ── */
+.tilt {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* ── Animated gradient border ── */
+@keyframes rotateBorder {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.glow-border {
+  position: relative;
+}
+.glow-border::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #60a5fa, #a78bfa, #22d3ee, #4ade80, #60a5fa);
+  background-size: 300% 300%;
+  animation: rotateBorder 4s linear infinite;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.glow-border:hover::before {
+  opacity: 0.6;
+}
+
+/* ── Shimmer text ── */
+@keyframes textShimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+.shimmer-text {
+  background: linear-gradient(90deg, #e2e8f8 0%, #60a5fa 25%, #a78bfa 50%, #22d3ee 75%, #e2e8f8 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: textShimmer 4s linear infinite;
+}
+
+/* ── Breathing glow on stat cards ── */
+@keyframes breathe {
+  0%,100% { box-shadow: 0 0 0 0 transparent; }
+  50%     { box-shadow: 0 0 20px 2px rgba(96,165,250,0.12); }
+}
+.breathe { animation: breathe 4s ease-in-out infinite; }
+
+/* ── Spinning ring (decorative) ── */
+@keyframes spin-ring {
+  to { transform: rotate(360deg); }
+}
+.spin-ring {
+  animation: spin-ring 8s linear infinite;
+}
+
+/* ── Ripple on click ── */
+.ripple {
+  position: relative;
+  overflow: hidden;
+}
+.ripple::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(96,165,250,0.25) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+.ripple:active::after {
+  opacity: 1;
+  transition: opacity 0s;
+}
+
+/* ── Morphing blob (hero accent) ── */
+@keyframes blob {
+  0%,100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+  25%     { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+  50%     { border-radius: 50% 60% 30% 60% / 30% 40% 60% 50%; }
+  75%     { border-radius: 60% 30% 60% 40% / 70% 50% 40% 30%; }
+}
+.blob { animation: blob 10s ease-in-out infinite; }
+
+/* ── Floating badge ── */
+@keyframes float-badge {
+  0%,100% { transform: translateY(0) rotate(-2deg); }
+  50%     { transform: translateY(-6px) rotate(2deg); }
+}
+.float-badge { animation: float-badge 4s ease-in-out infinite; }
+
+/* ── Number count flash ── */
+@keyframes flash {
+  0%  { color: #60a5fa; }
+  100% { color: inherit; }
+}
+.count-flash { animation: flash 0.5s ease; }
