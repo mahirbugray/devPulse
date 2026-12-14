@@ -422,12 +422,6 @@ PR'lar ve issue'lar her zaman açık! Yeni özellik önerileri için önce bir i
 
 ---
 
-## 📄 Lisans
-
-MIT © [Mahir Buğra Yaşar](https://github.com/mahirbugray)
-
----
-
 <div align="center">
 <sub>⚡ DevPulse — GitHub Developer Dashboard · React 18 + Vite + Tailwind CSS · Aralık 2026</sub>
 </div>
