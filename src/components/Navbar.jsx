@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import FavoritesList from './FavoritesList'
+import { setUrlUser } from '../hooks/useUrlUser'
 
 const TABS = [
   { id: 'home',    label: 'Ana Sayfa', icon: '🏠' },
@@ -13,7 +14,7 @@ const GhIcon = () => (
   </svg>
 )
 
-export default function Navbar({ onSearch, loading, user, activeTab, setActiveTab, favs, onFavSelect, isFav, onFavToggle, shareUrl }) {
+export default function Navbar({ onSearch, loading, user, activeTab, setActiveTab, favs, onFavSelect, isFav, onFavToggle, shareUrl, onLogoClick }) {
   const [value, setValue] = useState('')
   const [showHistory, setShowHistory] = useState(false)
   const [history, setHistory] = useState(() => {
@@ -67,10 +68,13 @@ export default function Navbar({ onSearch, loading, user, activeTab, setActiveTa
 
   return (
     <header className="border-b border-gh-border/20 glass-strong sticky top-0 z-20">
-      <div className="max-w-6xl mx-auto px-4">
+      <div className="max-w-[1400px] mx-auto px-6">
         <div className="flex items-center gap-3 py-3">
           {/* Logo */}
-          <button onClick={() => setActiveTab('home')} className="flex items-center gap-2 flex-shrink-0 group">
+          <button
+            onClick={() => window.dispatchEvent(new CustomEvent('devpulse:home'))}
+            className="flex items-center gap-2 flex-shrink-0 group"
+          >
             <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center shadow-neon-blue group-hover:scale-110 transition-transform">
               <GhIcon />
             </div>

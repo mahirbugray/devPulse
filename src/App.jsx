@@ -32,7 +32,7 @@ import StarTrend from './components/StarTrend'
 const POPULAR = ['torvalds', 'gaearon', 'tj', 'yyx990803', 'sindresorhus']
 
 export default function App() {
-  const { user, repos, events, trending, loading, error, fetchUser, getLanguageStats } = useGitHub()
+  const { user, repos, events, trending, loading, error, fetchUser, getLanguageStats, resetUser } = useGitHub()
   const [showAll, setShowAll] = useState(false)
   const [activeTab, setActiveTab] = useState('home')
   const [shareToast, setShareToast] = useState(false)
@@ -52,6 +52,20 @@ export default function App() {
     setShowAll(false)
     setTrendRepo(null)
   }
+
+  const handleLogoClick = () => {
+    resetUser()
+    setActiveTab('home')
+    setUrlUser(null)
+    setShowAll(false)
+    setTrendRepo(null)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  useEffect(() => {
+    window.addEventListener('devpulse:home', handleLogoClick)
+    return () => window.removeEventListener('devpulse:home', handleLogoClick)
+  }, [])
 
   const handleTabChange = (tab) => {
     setActiveTab(tab)
@@ -85,6 +99,7 @@ export default function App() {
         isFav={isFav}
         onFavToggle={favToggle}
         shareUrl={shareUrl}
+        onLogoClick={handleLogoClick}
       />
 
       <KeyboardShortcuts onTabChange={handleTabChange} />
@@ -99,7 +114,7 @@ export default function App() {
         </div>
       )}
 
-      <main className="max-w-6xl mx-auto px-4 py-8">
+      <main className="max-w-[1400px] mx-auto px-6 py-8">
         {/* ── Compare tab ── */}
         {activeTab === 'compare' && <CompareMode />}
 

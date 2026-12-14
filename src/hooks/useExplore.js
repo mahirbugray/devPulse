@@ -2,29 +2,39 @@ import { useState, useEffect } from 'react'
 
 const BASE = 'https://api.github.com'
 
+// Oturum boyunca tek seferlik önbellek
+const cache = { data: null, promise: null }
+
 export function useExplore() {
-  const [worldRepos, setWorldRepos] = useState([])
-  const [trDevs, setTrDevs] = useState([])
-  const [topForked, setTopForked] = useState([])
-  const [loading, setLoading] = useState(true)
+  const [state, setState] = useState(
+    cache.data || { worldRepos: [], trDevs: [], topForked: [], loading: true }
+  )
 
   useEffect(() => {
-    const load = async () => {
-      setLoading(true)
-      try {
-        const [worldRes, trRes, forkRes] = await Promise.all([
-          fetch(`${BASE}/search/repositories?q=stars:>100000&sort=stars&order=desc&per_page=8`),
-          fetch(`${BASE}/search/users?q=location:Turkey+followers:>50&sort=followers&order=desc&per_page=8`),
-          fetch(`${BASE}/search/repositories?q=forks:>10000&sort=forks&order=desc&per_page=8`),
-        ])
-        if (worldRes.ok) setWorldRepos((await worldRes.json()).items || [])
-        if (trRes.ok) setTrDevs((await trRes.json()).items || [])
-        if (forkRes.ok) setTopForked((await forkRes.json()).items || [])
-      } catch {}
-      setLoading(false)
+    if (cache.data) return // zaten yüklü
+
+    if (!cache.promise) {
+      cache.promise = Promise.all([
+        fetch(`${BASE}/search/repositories?q=stars:>100000&sort=stars&order=desc&per_page=8`),
+        fetch(`${BASE}/search/users?q=location:Turkey+followers:>50&sort=followers&order=desc&per_page=8`),
+        fetch(`${BASE}/search/repositories?q=forks:>10000&sort=forks&order=desc&per_page=8`),
+      ]).then(async ([worldRes, trRes, forkRes]) => {
+        const result = {
+          worldRepos: worldRes.ok ? (await worldRes.json()).items || [] : [],
+          trDevs:     trRes.ok   ? (await trRes.json()).items   || [] : [],
+          topForked:  forkRes.ok ? (await forkRes.json()).items  || [] : [],
+          loading: false,
+        }
+        cache.data = result
+        return result
+      }).catch(() => {
+        cache.promise = null
+        return { worldRepos: [], trDevs: [], topForked: [], loading: false }
+      })
     }
-    load()
+
+    cache.promise.then(result => setState(result))
   }, [])
 
-  return { worldRepos, trDevs, topForked, loading }
+  return state
 }

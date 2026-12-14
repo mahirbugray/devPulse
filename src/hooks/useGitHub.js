@@ -71,5 +71,12 @@ export function useGitHub() {
       .map(([name, count]) => ({ name, count }))
   }, [repos])
 
-  return { user, repos, events, trending, loading, error, fetchUser, fetchTrending, getLanguageStats }
+  const resetUser = useCallback(() => {
+    setUser(null)
+    setRepos([])
+    setEvents([])
+    setError(null)
+  }, [])
+
+  return { user, repos, events, trending, loading, error, fetchUser, fetchTrending, getLanguageStats, resetUser }
 }
