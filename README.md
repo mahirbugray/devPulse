@@ -14,6 +14,36 @@ API key gerekmez. Tamamen ücretsiz. Anında sonuç.
 [![Netlify](https://img.shields.io/badge/Deploy-Netlify-00C7B7?style=flat-square&logo=netlify&logoColor=white)](https://netlify.com)
 [![GitHub API](https://img.shields.io/badge/GitHub-REST%20API-181717?style=flat-square&logo=github&logoColor=white)](https://docs.github.com/en/rest)
 
+### 🌐 [Canlı Demo → gitdevpulse.netlify.app](https://gitdevpulse.netlify.app/)
+
+</div>
+
+---
+
+## 📸 Ekran Görüntüleri
+
+<div align="center">
+
+**Ana Sayfa — Dünya genelinde en çok yıldızlanan repolar**
+
+<img src="docs/screenshots/home.webp" alt="DevPulse ana sayfa" width="900" />
+
+**Profil Analizi — Dev DNA, rozetler, dil dağılımı, yetenek radarı ve kariyer zaman çizelgesi**
+
+<img src="docs/screenshots/profile.png" alt="DevPulse profil analizi" width="900" />
+
+**Karşılaştırma Modu — İki developer yan yana**
+
+<img src="docs/screenshots/compare.webp" alt="DevPulse karşılaştırma modu" width="900" />
+
+**Keşfet — Türkiye'nin en çok takipçili developer'ları**
+
+<img src="docs/screenshots/explore.png" alt="DevPulse keşfet" width="900" />
+
+**Klavye Kısayolları**
+
+<img src="docs/screenshots/shortcuts.png" alt="DevPulse klavye kısayolları" width="500" />
+
 </div>
 
 ---
